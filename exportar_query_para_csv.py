@@ -24,9 +24,33 @@ DB_CONFIG = {
 
 # Query que será executada
 QUERY = """
-    SELECT o.order_id, o.status, o.total_amount, o.created_at
-    FROM orders o
-    JOIN users u ON u.user_id = o.user_id
+    SELECT 
+    orders.order_id AS id_pedido,
+    users.full_name AS nome_user,
+    users.email AS email_user,
+    user_profiles.loyalty_points AS pontos_fidelidade,
+    addresses.city AS cidade,
+    addresses.state AS estado,
+    orders.total_amount AS valor_pedido,
+    orders.status AS status_pedido,
+    payments.method AS metodo_pagamento,
+    payments.status AS status_pagamento,
+    shipments.carrier AS transportadora,
+    shipments.status AS status_entrega
+    FROM orders
+    INNER JOIN users 
+        ON orders.user_id = users.user_id
+    LEFT JOIN user_profiles 
+        ON users.user_id = user_profiles.user_id
+    LEFT JOIN addresses 
+        ON orders.address_id = addresses.address_id
+    LEFT JOIN payments 
+        ON orders.order_id = payments.order_id
+    LEFT JOIN shipments 
+    ON orders.order_id = shipments.order_id
+    ORDER BY orders.created_at DESC;
+    
+    
 """
 
 # Nome do arquivo CSV de saída

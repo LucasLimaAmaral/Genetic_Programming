@@ -22,32 +22,196 @@ DB_CONFIG = dict(
 )
 
 # Hiperparâmetros do Algoritmo Genético
-GERACOES = 5
-POPULACAO_INICIAL = 100
-ALTURA_MAXIMA_ARVORE = 3 # Ajustado para suportar apenas as tabelas ativas sem repetir
+GERACOES = 10
+POPULACAO_INICIAL = 3000
+ALTURA_MAXIMA_ARVORE = 7 # Ajustado para suportar apenas as tabelas ativas sem repetir
 _cache_fitness = {}
 PENALIDADE_INVALIDA = float('inf')
 # Objetivo SQL
-COLUNAS_ALVO = "orders.order_id, orders.status, orders.total_amount, orders.created_at"
+COLUNAS_ALVO = "users.full_name, products.name AS product_name, categories.name AS category_name, product_variants.variant_sku, reviews.rating, reviews.comment"
+
+COLUNAS = {
+
+    "users": {
+        "user_id": "users.user_id AS id_user",
+        "full_name": "users.full_name AS nome_user",
+        "email": "users.email AS email_user",
+        "status": "users.status AS status_user",
+        "created_at": "users.created_at AS data_cadastro_user"
+    },
+
+    "user_profiles": {
+        "user_id": "user_profiles.user_id AS id_user",
+        "birth_date": "user_profiles.birth_date AS nascimento_user",
+        "phone": "user_profiles.phone AS telefone_user",
+        "loyalty_points": "user_profiles.loyalty_points AS pontos_fidelidade"
+    },
+
+    "addresses": {
+        "address_id": "addresses.address_id AS id_endereco",
+        "user_id": "addresses.user_id AS id_user",
+        "label": "addresses.label AS tipo_endereco",
+        "street": "addresses.street AS rua",
+        "number": "addresses.number AS numero",
+        "city": "addresses.city AS cidade",
+        "state": "addresses.state AS estado",
+        "zip_code": "addresses.zip_code AS cep",
+        "country": "addresses.country AS pais",
+        "is_default": "addresses.is_default AS endereco_principal"
+    },
+
+    "orders": {
+        "order_id": "orders.order_id AS id_pedido",
+        "user_id": "orders.user_id AS id_user",
+        "address_id": "orders.address_id AS id_endereco",
+        "status": "orders.status AS status_pedido",
+        "total_amount": "orders.total_amount AS valor_pedido",
+        "created_at": "orders.created_at AS data_pedido"
+    },
+
+    "order_items": {
+        "order_id": "order_items.order_id AS id_pedido",
+        "item_seq": "order_items.item_seq AS sequencia_item",
+        "variant_id": "order_items.variant_id AS id_variante",
+        "quantity": "order_items.quantity AS quantidade",
+        "unit_price": "order_items.unit_price AS preco_unitario"
+    },
+
+    "payments": {
+        "payment_id": "payments.payment_id AS id_pagamento",
+        "order_id": "payments.order_id AS id_pedido",
+        "method": "payments.method AS metodo_pagamento",
+        "amount": "payments.amount AS valor_pagamento",
+        "status": "payments.status AS status_pagamento",
+        "processed_at": "payments.processed_at AS data_pagamento"
+    },
+
+    "shipments": {
+        "order_id": "shipments.order_id AS id_pedido",
+        "carrier": "shipments.carrier AS transportadora",
+        "tracking_code": "shipments.tracking_code AS codigo_rastreio",
+        "shipped_at": "shipments.shipped_at AS data_envio",
+        "delivered_at": "shipments.delivered_at AS data_entrega",
+        "status": "shipments.status AS status_entrega"
+    },
+
+    "products": {
+        "product_id": "products.product_id AS id_produto",
+        "category_id": "products.category_id AS id_categoria",
+        "sku": "products.sku AS sku_produto",
+        "name": "products.name AS nome_produto",
+        "description": "products.description AS descricao_produto",
+        "base_price": "products.base_price AS preco_base",
+        "is_active": "products.is_active AS produto_ativo",
+        "created_at": "products.created_at AS data_criacao_produto"
+    },
+
+    "product_variants": {
+        "variant_id": "product_variants.variant_id AS id_variante",
+        "product_id": "product_variants.product_id AS id_produto",
+        "variant_sku": "product_variants.variant_sku AS sku_variante",
+        "size": "product_variants.size AS tamanho",
+        "color": "product_variants.color AS cor",
+        "price_delta": "product_variants.price_delta AS variacao_preco",
+        "stock_qty": "product_variants.stock_qty AS estoque"
+    },
+
+    "categories": {
+        "category_id": "categories.category_id AS id_categoria",
+        "parent_id": "categories.parent_id AS id_categoria_pai",
+        "name": "categories.name AS nome_categoria",
+        "slug": "categories.slug AS slug_categoria",
+        "depth": "categories.depth AS profundidade"
+    },
+
+    "reviews": {
+        "review_id": "reviews.review_id AS id_avaliacao",
+        "product_id": "reviews.product_id AS id_produto",
+        "user_id": "reviews.user_id AS id_user",
+        "rating": "reviews.rating AS nota",
+        "comment": "reviews.comment AS comentario",
+        "created_at": "reviews.created_at AS data_avaliacao"
+    },
+
+    "suppliers": {
+        "supplier_id": "suppliers.supplier_id AS id_fornecedor",
+        "company_name": "suppliers.company_name AS nome_fornecedor",
+        "contact_email": "suppliers.contact_email AS email_fornecedor",
+        "country": "suppliers.country AS pais_fornecedor",
+        "rating": "suppliers.rating AS nota_fornecedor"
+    },
+
+    "product_suppliers": {
+        "product_id": "product_suppliers.product_id AS id_produto",
+        "supplier_id": "product_suppliers.supplier_id AS id_fornecedor",
+        "supply_price": "product_suppliers.supply_price AS preco_fornecimento",
+        "lead_time_days": "product_suppliers.lead_time_days AS prazo_fornecimento"
+    },
+
+    "wishlists": {
+        "wishlist_id": "wishlists.wishlist_id AS id_wishlist",
+        "user_id": "wishlists.user_id AS id_user",
+        "name": "wishlists.name AS nome_wishlist",
+        "created_at": "wishlists.created_at AS data_criacao"
+    },
+
+    "wishlist_items": {
+        "wishlist_id": "wishlist_items.wishlist_id AS id_wishlist",
+        "product_id": "wishlist_items.product_id AS id_produto",
+        "added_at": "wishlist_items.added_at AS data_adicao"
+    },
+
+    "coupons": {
+        "coupon_id": "coupons.coupon_id AS id_cupom",
+        "code": "coupons.code AS codigo_cupom",
+        "discount_pct": "coupons.discount_pct AS percentual_desconto",
+        "valid_from": "coupons.valid_from AS inicio_validade",
+        "valid_until": "coupons.valid_until AS fim_validade",
+        "max_uses": "coupons.max_uses AS limite_uso"
+    },
+
+    "audit_log": {
+        "log_id": "audit_log.log_id AS id_log",
+        "user_id": "audit_log.user_id AS id_user",
+        "entity_type": "audit_log.entity_type AS tipo_entidade",
+        "entity_id": "audit_log.entity_id AS id_entidade",
+        "action": "audit_log.action AS acao",
+        "created_at": "audit_log.created_at AS data_log"
+    }
+}
+
+#  JOIN orders
+#         ON orders.user_id = users.user_id
+#     JOIN order_items
+#         ON order_items.order_id = orders.order_id
+#     JOIN product_variants
+#         ON product_variants.variant_id = order_items.variant_id
+#     JOIN products
+#         ON products.product_id = product_variants.product_id
+#     JOIN categories
+#         ON categories.category_id = products.category_id
+#     LEFT JOIN reviews
+#         ON reviews.product_id = products.product_id
+#         AND reviews.user_id = users.user_id;
 
 TABELAS = [
     # "addresses", 
     # "audit_log", 
-    # "categories", 
+    "categories", 
     # "coupons", 
     # "order_coupons", 
-    # "order_items", 
+    "order_items", 
     "orders", 
     # "payments",
     # "product_suppliers", 
-    # "product_variants", 
-    # "products", 
-    # "reviews", 
-    # "shipments", 
-    # "suppliers",
-    # "user_profiles", 
+    "product_variants", 
+    "products", 
+    "reviews", 
+    "shipments", 
+    "suppliers",
+    "user_profiles", 
     "users", 
-    # "wishlist_items", 
+    "wishlist_items", 
     # "wishlists"
 ]
 
