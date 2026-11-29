@@ -1,2 +1,13 @@
-otimizado.txt
-saidas/query_result.csv
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# catálogos e saídas geradas localmente
+catalogo.json
+resultados_tcc*.zip
+kit_testes_tcc_v2/resultados/
+kit_testes_tcc_v2/resultados_rapido/
+*.log
+lixo/

@@ -2,12 +2,12 @@
 -- PostgreSQL database dump
 --
 
-\restrict MoaeWNIwV3fiCYsfmN2tyepnZIPpsZ44nV3ahGfjGyG0dTe9DRyzkM34lq83XwT
+\restrict dMUpXmONUym3s3dAByseLxgDoKeQmVP2QikFKmqfaixkJumDbiO5veGJvn4eABv
 
 -- Dumped from database version 18.6
 -- Dumped by pg_dump version 18.6
 
--- Started on 2026-09-06 16:15:22
+-- Started on 2026-11-29 20:15:07
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -22,37 +22,22 @@ SET client_min_messages = warning;
 SET row_security = off;
 
 --
--- TOC entry 3 (class 3079 OID 671586)
--- Name: pg_trgm; Type: EXTENSION; Schema: -; Owner: -
+-- TOC entry 6 (class 2615 OID 2200)
+-- Name: public; Type: SCHEMA; Schema: -; Owner: pg_database_owner
 --
 
-CREATE EXTENSION IF NOT EXISTS pg_trgm WITH SCHEMA public;
+CREATE SCHEMA public;
 
 
---
--- TOC entry 5342 (class 0 OID 0)
--- Dependencies: 3
--- Name: EXTENSION pg_trgm; Type: COMMENT; Schema: -; Owner: 
---
-
-COMMENT ON EXTENSION pg_trgm IS 'text similarity measurement and index searching based on trigrams';
-
+ALTER SCHEMA public OWNER TO pg_database_owner;
 
 --
--- TOC entry 2 (class 3079 OID 671548)
--- Name: pgcrypto; Type: EXTENSION; Schema: -; Owner: -
+-- TOC entry 5311 (class 0 OID 0)
+-- Dependencies: 6
+-- Name: SCHEMA public; Type: COMMENT; Schema: -; Owner: pg_database_owner
 --
 
-CREATE EXTENSION IF NOT EXISTS pgcrypto WITH SCHEMA public;
-
-
---
--- TOC entry 5343 (class 0 OID 0)
--- Dependencies: 2
--- Name: EXTENSION pgcrypto; Type: COMMENT; Schema: -; Owner: 
---
-
-COMMENT ON EXTENSION pgcrypto IS 'cryptographic functions';
+COMMENT ON SCHEMA public IS 'standard public schema';
 
 
 SET default_tablespace = '';
@@ -60,7 +45,7 @@ SET default_tablespace = '';
 SET default_table_access_method = heap;
 
 --
--- TOC entry 225 (class 1259 OID 671708)
+-- TOC entry 221 (class 1259 OID 680155)
 -- Name: addresses; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -82,7 +67,7 @@ CREATE TABLE public.addresses (
 ALTER TABLE public.addresses OWNER TO postgres;
 
 --
--- TOC entry 224 (class 1259 OID 671707)
+-- TOC entry 222 (class 1259 OID 680171)
 -- Name: addresses_address_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -97,8 +82,8 @@ CREATE SEQUENCE public.addresses_address_id_seq
 ALTER SEQUENCE public.addresses_address_id_seq OWNER TO postgres;
 
 --
--- TOC entry 5344 (class 0 OID 0)
--- Dependencies: 224
+-- TOC entry 5312 (class 0 OID 0)
+-- Dependencies: 222
 -- Name: addresses_address_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
@@ -106,7 +91,7 @@ ALTER SEQUENCE public.addresses_address_id_seq OWNED BY public.addresses.address
 
 
 --
--- TOC entry 250 (class 1259 OID 672010)
+-- TOC entry 223 (class 1259 OID 680172)
 -- Name: audit_log; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -124,7 +109,7 @@ CREATE TABLE public.audit_log (
 ALTER TABLE public.audit_log OWNER TO postgres;
 
 --
--- TOC entry 249 (class 1259 OID 672009)
+-- TOC entry 224 (class 1259 OID 680183)
 -- Name: audit_log_log_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -139,8 +124,8 @@ CREATE SEQUENCE public.audit_log_log_id_seq
 ALTER SEQUENCE public.audit_log_log_id_seq OWNER TO postgres;
 
 --
--- TOC entry 5345 (class 0 OID 0)
--- Dependencies: 249
+-- TOC entry 5313 (class 0 OID 0)
+-- Dependencies: 224
 -- Name: audit_log_log_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
@@ -148,7 +133,7 @@ ALTER SEQUENCE public.audit_log_log_id_seq OWNED BY public.audit_log.log_id;
 
 
 --
--- TOC entry 227 (class 1259 OID 671733)
+-- TOC entry 225 (class 1259 OID 680184)
 -- Name: categories; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -164,7 +149,7 @@ CREATE TABLE public.categories (
 ALTER TABLE public.categories OWNER TO postgres;
 
 --
--- TOC entry 226 (class 1259 OID 671732)
+-- TOC entry 226 (class 1259 OID 680192)
 -- Name: categories_category_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -180,7 +165,7 @@ CREATE SEQUENCE public.categories_category_id_seq
 ALTER SEQUENCE public.categories_category_id_seq OWNER TO postgres;
 
 --
--- TOC entry 5346 (class 0 OID 0)
+-- TOC entry 5314 (class 0 OID 0)
 -- Dependencies: 226
 -- Name: categories_category_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
@@ -189,7 +174,7 @@ ALTER SEQUENCE public.categories_category_id_seq OWNED BY public.categories.cate
 
 
 --
--- TOC entry 242 (class 1259 OID 671913)
+-- TOC entry 227 (class 1259 OID 680193)
 -- Name: coupons; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -207,7 +192,7 @@ CREATE TABLE public.coupons (
 ALTER TABLE public.coupons OWNER TO postgres;
 
 --
--- TOC entry 241 (class 1259 OID 671912)
+-- TOC entry 228 (class 1259 OID 680201)
 -- Name: coupons_coupon_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -223,8 +208,8 @@ CREATE SEQUENCE public.coupons_coupon_id_seq
 ALTER SEQUENCE public.coupons_coupon_id_seq OWNER TO postgres;
 
 --
--- TOC entry 5347 (class 0 OID 0)
--- Dependencies: 241
+-- TOC entry 5315 (class 0 OID 0)
+-- Dependencies: 228
 -- Name: coupons_coupon_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
@@ -232,7 +217,7 @@ ALTER SEQUENCE public.coupons_coupon_id_seq OWNED BY public.coupons.coupon_id;
 
 
 --
--- TOC entry 237 (class 1259 OID 671858)
+-- TOC entry 229 (class 1259 OID 680202)
 -- Name: order_items; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -249,7 +234,7 @@ CREATE TABLE public.order_items (
 ALTER TABLE public.order_items OWNER TO postgres;
 
 --
--- TOC entry 236 (class 1259 OID 671831)
+-- TOC entry 230 (class 1259 OID 680211)
 -- Name: orders; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -261,14 +246,14 @@ CREATE TABLE public.orders (
     total_amount numeric(14,2) DEFAULT 0 NOT NULL,
     created_at timestamp with time zone DEFAULT now() NOT NULL,
     updated_at timestamp with time zone DEFAULT now() NOT NULL,
-    CONSTRAINT orders_status_check CHECK (((status)::text = ANY ((ARRAY['pending'::character varying, 'paid'::character varying, 'shipped'::character varying, 'delivered'::character varying, 'cancelled'::character varying, 'refunded'::character varying])::text[])))
+    CONSTRAINT orders_status_check CHECK (((status)::text = ANY (ARRAY[('pending'::character varying)::text, ('paid'::character varying)::text, ('shipped'::character varying)::text, ('delivered'::character varying)::text, ('cancelled'::character varying)::text, ('refunded'::character varying)::text])))
 );
 
 
 ALTER TABLE public.orders OWNER TO postgres;
 
 --
--- TOC entry 234 (class 1259 OID 671809)
+-- TOC entry 231 (class 1259 OID 680225)
 -- Name: product_variants; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -287,7 +272,7 @@ CREATE TABLE public.product_variants (
 ALTER TABLE public.product_variants OWNER TO postgres;
 
 --
--- TOC entry 231 (class 1259 OID 671762)
+-- TOC entry 232 (class 1259 OID 680236)
 -- Name: products; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -308,7 +293,7 @@ CREATE TABLE public.products (
 ALTER TABLE public.products OWNER TO postgres;
 
 --
--- TOC entry 245 (class 1259 OID 671945)
+-- TOC entry 233 (class 1259 OID 680252)
 -- Name: reviews; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -326,7 +311,7 @@ CREATE TABLE public.reviews (
 ALTER TABLE public.reviews OWNER TO postgres;
 
 --
--- TOC entry 251 (class 1259 OID 672042)
+-- TOC entry 234 (class 1259 OID 680264)
 -- Name: mv_product_sales_summary; Type: MATERIALIZED VIEW; Schema: public; Owner: postgres
 --
 
@@ -350,7 +335,7 @@ CREATE MATERIALIZED VIEW public.mv_product_sales_summary AS
 ALTER MATERIALIZED VIEW public.mv_product_sales_summary OWNER TO postgres;
 
 --
--- TOC entry 243 (class 1259 OID 671926)
+-- TOC entry 235 (class 1259 OID 680271)
 -- Name: order_coupons; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -364,7 +349,7 @@ CREATE TABLE public.order_coupons (
 ALTER TABLE public.order_coupons OWNER TO postgres;
 
 --
--- TOC entry 235 (class 1259 OID 671830)
+-- TOC entry 236 (class 1259 OID 680277)
 -- Name: orders_order_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -379,8 +364,8 @@ CREATE SEQUENCE public.orders_order_id_seq
 ALTER SEQUENCE public.orders_order_id_seq OWNER TO postgres;
 
 --
--- TOC entry 5348 (class 0 OID 0)
--- Dependencies: 235
+-- TOC entry 5316 (class 0 OID 0)
+-- Dependencies: 236
 -- Name: orders_order_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
@@ -388,7 +373,7 @@ ALTER SEQUENCE public.orders_order_id_seq OWNED BY public.orders.order_id;
 
 
 --
--- TOC entry 239 (class 1259 OID 671880)
+-- TOC entry 237 (class 1259 OID 680278)
 -- Name: payments; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -399,15 +384,15 @@ CREATE TABLE public.payments (
     amount numeric(14,2) NOT NULL,
     status character varying(20) DEFAULT 'processing'::character varying NOT NULL,
     processed_at timestamp with time zone,
-    CONSTRAINT payments_method_check CHECK (((method)::text = ANY ((ARRAY['credit_card'::character varying, 'pix'::character varying, 'boleto'::character varying, 'paypal'::character varying])::text[]))),
-    CONSTRAINT payments_status_check CHECK (((status)::text = ANY ((ARRAY['processing'::character varying, 'approved'::character varying, 'declined'::character varying, 'refunded'::character varying])::text[])))
+    CONSTRAINT payments_method_check CHECK (((method)::text = ANY (ARRAY[('credit_card'::character varying)::text, ('pix'::character varying)::text, ('boleto'::character varying)::text, ('paypal'::character varying)::text]))),
+    CONSTRAINT payments_status_check CHECK (((status)::text = ANY (ARRAY[('processing'::character varying)::text, ('approved'::character varying)::text, ('declined'::character varying)::text, ('refunded'::character varying)::text])))
 );
 
 
 ALTER TABLE public.payments OWNER TO postgres;
 
 --
--- TOC entry 238 (class 1259 OID 671879)
+-- TOC entry 238 (class 1259 OID 680289)
 -- Name: payments_payment_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -422,7 +407,7 @@ CREATE SEQUENCE public.payments_payment_id_seq
 ALTER SEQUENCE public.payments_payment_id_seq OWNER TO postgres;
 
 --
--- TOC entry 5349 (class 0 OID 0)
+-- TOC entry 5317 (class 0 OID 0)
 -- Dependencies: 238
 -- Name: payments_payment_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
@@ -431,7 +416,7 @@ ALTER SEQUENCE public.payments_payment_id_seq OWNED BY public.payments.payment_i
 
 
 --
--- TOC entry 232 (class 1259 OID 671788)
+-- TOC entry 239 (class 1259 OID 680290)
 -- Name: product_suppliers; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -446,7 +431,7 @@ CREATE TABLE public.product_suppliers (
 ALTER TABLE public.product_suppliers OWNER TO postgres;
 
 --
--- TOC entry 233 (class 1259 OID 671808)
+-- TOC entry 240 (class 1259 OID 680298)
 -- Name: product_variants_variant_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -461,8 +446,8 @@ CREATE SEQUENCE public.product_variants_variant_id_seq
 ALTER SEQUENCE public.product_variants_variant_id_seq OWNER TO postgres;
 
 --
--- TOC entry 5350 (class 0 OID 0)
--- Dependencies: 233
+-- TOC entry 5318 (class 0 OID 0)
+-- Dependencies: 240
 -- Name: product_variants_variant_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
@@ -470,7 +455,7 @@ ALTER SEQUENCE public.product_variants_variant_id_seq OWNED BY public.product_va
 
 
 --
--- TOC entry 230 (class 1259 OID 671761)
+-- TOC entry 241 (class 1259 OID 680299)
 -- Name: products_product_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -485,8 +470,8 @@ CREATE SEQUENCE public.products_product_id_seq
 ALTER SEQUENCE public.products_product_id_seq OWNER TO postgres;
 
 --
--- TOC entry 5351 (class 0 OID 0)
--- Dependencies: 230
+-- TOC entry 5319 (class 0 OID 0)
+-- Dependencies: 241
 -- Name: products_product_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
@@ -494,7 +479,7 @@ ALTER SEQUENCE public.products_product_id_seq OWNED BY public.products.product_i
 
 
 --
--- TOC entry 244 (class 1259 OID 671944)
+-- TOC entry 242 (class 1259 OID 680300)
 -- Name: reviews_review_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -509,8 +494,8 @@ CREATE SEQUENCE public.reviews_review_id_seq
 ALTER SEQUENCE public.reviews_review_id_seq OWNER TO postgres;
 
 --
--- TOC entry 5352 (class 0 OID 0)
--- Dependencies: 244
+-- TOC entry 5320 (class 0 OID 0)
+-- Dependencies: 242
 -- Name: reviews_review_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
@@ -518,7 +503,7 @@ ALTER SEQUENCE public.reviews_review_id_seq OWNED BY public.reviews.review_id;
 
 
 --
--- TOC entry 240 (class 1259 OID 671899)
+-- TOC entry 243 (class 1259 OID 680301)
 -- Name: shipments; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -535,7 +520,7 @@ CREATE TABLE public.shipments (
 ALTER TABLE public.shipments OWNER TO postgres;
 
 --
--- TOC entry 229 (class 1259 OID 671752)
+-- TOC entry 244 (class 1259 OID 680307)
 -- Name: suppliers; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -552,7 +537,7 @@ CREATE TABLE public.suppliers (
 ALTER TABLE public.suppliers OWNER TO postgres;
 
 --
--- TOC entry 228 (class 1259 OID 671751)
+-- TOC entry 245 (class 1259 OID 680313)
 -- Name: suppliers_supplier_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -568,8 +553,8 @@ CREATE SEQUENCE public.suppliers_supplier_id_seq
 ALTER SEQUENCE public.suppliers_supplier_id_seq OWNER TO postgres;
 
 --
--- TOC entry 5353 (class 0 OID 0)
--- Dependencies: 228
+-- TOC entry 5321 (class 0 OID 0)
+-- Dependencies: 245
 -- Name: suppliers_supplier_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
@@ -577,7 +562,7 @@ ALTER SEQUENCE public.suppliers_supplier_id_seq OWNED BY public.suppliers.suppli
 
 
 --
--- TOC entry 223 (class 1259 OID 671691)
+-- TOC entry 246 (class 1259 OID 680314)
 -- Name: user_profiles; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -594,7 +579,7 @@ CREATE TABLE public.user_profiles (
 ALTER TABLE public.user_profiles OWNER TO postgres;
 
 --
--- TOC entry 222 (class 1259 OID 671668)
+-- TOC entry 247 (class 1259 OID 680323)
 -- Name: users; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -607,14 +592,14 @@ CREATE TABLE public.users (
     status character varying(20) DEFAULT 'active'::character varying NOT NULL,
     created_at timestamp with time zone DEFAULT now() NOT NULL,
     updated_at timestamp with time zone DEFAULT now() NOT NULL,
-    CONSTRAINT users_status_check CHECK (((status)::text = ANY ((ARRAY['active'::character varying, 'inactive'::character varying, 'banned'::character varying, 'pending'::character varying])::text[])))
+    CONSTRAINT users_status_check CHECK (((status)::text = ANY (ARRAY[('active'::character varying)::text, ('inactive'::character varying)::text, ('banned'::character varying)::text, ('pending'::character varying)::text])))
 );
 
 
 ALTER TABLE public.users OWNER TO postgres;
 
 --
--- TOC entry 221 (class 1259 OID 671667)
+-- TOC entry 248 (class 1259 OID 680341)
 -- Name: users_user_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -629,8 +614,8 @@ CREATE SEQUENCE public.users_user_id_seq
 ALTER SEQUENCE public.users_user_id_seq OWNER TO postgres;
 
 --
--- TOC entry 5354 (class 0 OID 0)
--- Dependencies: 221
+-- TOC entry 5322 (class 0 OID 0)
+-- Dependencies: 248
 -- Name: users_user_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
@@ -638,7 +623,7 @@ ALTER SEQUENCE public.users_user_id_seq OWNED BY public.users.user_id;
 
 
 --
--- TOC entry 248 (class 1259 OID 671990)
+-- TOC entry 249 (class 1259 OID 680342)
 -- Name: wishlist_items; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -652,7 +637,7 @@ CREATE TABLE public.wishlist_items (
 ALTER TABLE public.wishlist_items OWNER TO postgres;
 
 --
--- TOC entry 247 (class 1259 OID 671973)
+-- TOC entry 250 (class 1259 OID 680349)
 -- Name: wishlists; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -667,7 +652,7 @@ CREATE TABLE public.wishlists (
 ALTER TABLE public.wishlists OWNER TO postgres;
 
 --
--- TOC entry 246 (class 1259 OID 671972)
+-- TOC entry 251 (class 1259 OID 680358)
 -- Name: wishlists_wishlist_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -682,8 +667,8 @@ CREATE SEQUENCE public.wishlists_wishlist_id_seq
 ALTER SEQUENCE public.wishlists_wishlist_id_seq OWNER TO postgres;
 
 --
--- TOC entry 5355 (class 0 OID 0)
--- Dependencies: 246
+-- TOC entry 5323 (class 0 OID 0)
+-- Dependencies: 251
 -- Name: wishlists_wishlist_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
@@ -691,7 +676,7 @@ ALTER SEQUENCE public.wishlists_wishlist_id_seq OWNED BY public.wishlists.wishli
 
 
 --
--- TOC entry 5032 (class 2604 OID 671711)
+-- TOC entry 5025 (class 2604 OID 680359)
 -- Name: addresses address_id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -699,7 +684,7 @@ ALTER TABLE ONLY public.addresses ALTER COLUMN address_id SET DEFAULT nextval('p
 
 
 --
--- TOC entry 5063 (class 2604 OID 672013)
+-- TOC entry 5030 (class 2604 OID 680360)
 -- Name: audit_log log_id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -707,7 +692,7 @@ ALTER TABLE ONLY public.audit_log ALTER COLUMN log_id SET DEFAULT nextval('publi
 
 
 --
--- TOC entry 5037 (class 2604 OID 671736)
+-- TOC entry 5032 (class 2604 OID 680361)
 -- Name: categories category_id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -715,7 +700,7 @@ ALTER TABLE ONLY public.categories ALTER COLUMN category_id SET DEFAULT nextval(
 
 
 --
--- TOC entry 5056 (class 2604 OID 671916)
+-- TOC entry 5034 (class 2604 OID 680362)
 -- Name: coupons coupon_id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -723,7 +708,7 @@ ALTER TABLE ONLY public.coupons ALTER COLUMN coupon_id SET DEFAULT nextval('publ
 
 
 --
--- TOC entry 5048 (class 2604 OID 671834)
+-- TOC entry 5035 (class 2604 OID 680363)
 -- Name: orders order_id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -731,7 +716,7 @@ ALTER TABLE ONLY public.orders ALTER COLUMN order_id SET DEFAULT nextval('public
 
 
 --
--- TOC entry 5053 (class 2604 OID 671883)
+-- TOC entry 5049 (class 2604 OID 680364)
 -- Name: payments payment_id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -739,7 +724,7 @@ ALTER TABLE ONLY public.payments ALTER COLUMN payment_id SET DEFAULT nextval('pu
 
 
 --
--- TOC entry 5045 (class 2604 OID 671812)
+-- TOC entry 5040 (class 2604 OID 680365)
 -- Name: product_variants variant_id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -747,7 +732,7 @@ ALTER TABLE ONLY public.product_variants ALTER COLUMN variant_id SET DEFAULT nex
 
 
 --
--- TOC entry 5040 (class 2604 OID 671765)
+-- TOC entry 5043 (class 2604 OID 680366)
 -- Name: products product_id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -755,7 +740,7 @@ ALTER TABLE ONLY public.products ALTER COLUMN product_id SET DEFAULT nextval('pu
 
 
 --
--- TOC entry 5057 (class 2604 OID 671948)
+-- TOC entry 5047 (class 2604 OID 680367)
 -- Name: reviews review_id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -763,7 +748,7 @@ ALTER TABLE ONLY public.reviews ALTER COLUMN review_id SET DEFAULT nextval('publ
 
 
 --
--- TOC entry 5039 (class 2604 OID 671755)
+-- TOC entry 5053 (class 2604 OID 680368)
 -- Name: suppliers supplier_id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -771,7 +756,7 @@ ALTER TABLE ONLY public.suppliers ALTER COLUMN supplier_id SET DEFAULT nextval('
 
 
 --
--- TOC entry 5025 (class 2604 OID 671671)
+-- TOC entry 5056 (class 2604 OID 680369)
 -- Name: users user_id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -779,7 +764,7 @@ ALTER TABLE ONLY public.users ALTER COLUMN user_id SET DEFAULT nextval('public.u
 
 
 --
--- TOC entry 5059 (class 2604 OID 671976)
+-- TOC entry 5062 (class 2604 OID 680370)
 -- Name: wishlists wishlist_id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -787,7 +772,7 @@ ALTER TABLE ONLY public.wishlists ALTER COLUMN wishlist_id SET DEFAULT nextval('
 
 
 --
--- TOC entry 5082 (class 2606 OID 671726)
+-- TOC entry 5076 (class 2606 OID 680372)
 -- Name: addresses addresses_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -796,7 +781,7 @@ ALTER TABLE ONLY public.addresses
 
 
 --
--- TOC entry 5134 (class 2606 OID 672023)
+-- TOC entry 5079 (class 2606 OID 680374)
 -- Name: audit_log audit_log_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -805,7 +790,7 @@ ALTER TABLE ONLY public.audit_log
 
 
 --
--- TOC entry 5085 (class 2606 OID 671743)
+-- TOC entry 5082 (class 2606 OID 680376)
 -- Name: categories categories_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -814,7 +799,7 @@ ALTER TABLE ONLY public.categories
 
 
 --
--- TOC entry 5087 (class 2606 OID 671745)
+-- TOC entry 5084 (class 2606 OID 680378)
 -- Name: categories categories_slug_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -823,7 +808,7 @@ ALTER TABLE ONLY public.categories
 
 
 --
--- TOC entry 5118 (class 2606 OID 671925)
+-- TOC entry 5086 (class 2606 OID 680380)
 -- Name: coupons coupons_code_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -832,7 +817,7 @@ ALTER TABLE ONLY public.coupons
 
 
 --
--- TOC entry 5120 (class 2606 OID 671923)
+-- TOC entry 5088 (class 2606 OID 680382)
 -- Name: coupons coupons_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -841,7 +826,7 @@ ALTER TABLE ONLY public.coupons
 
 
 --
--- TOC entry 5122 (class 2606 OID 671933)
+-- TOC entry 5116 (class 2606 OID 680384)
 -- Name: order_coupons order_coupons_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -850,7 +835,7 @@ ALTER TABLE ONLY public.order_coupons
 
 
 --
--- TOC entry 5111 (class 2606 OID 671868)
+-- TOC entry 5091 (class 2606 OID 680386)
 -- Name: order_items order_items_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -859,7 +844,7 @@ ALTER TABLE ONLY public.order_items
 
 
 --
--- TOC entry 5108 (class 2606 OID 671847)
+-- TOC entry 5096 (class 2606 OID 680388)
 -- Name: orders orders_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -868,7 +853,7 @@ ALTER TABLE ONLY public.orders
 
 
 --
--- TOC entry 5114 (class 2606 OID 671893)
+-- TOC entry 5119 (class 2606 OID 680390)
 -- Name: payments payments_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -877,7 +862,7 @@ ALTER TABLE ONLY public.payments
 
 
 --
--- TOC entry 5098 (class 2606 OID 671797)
+-- TOC entry 5121 (class 2606 OID 680392)
 -- Name: product_suppliers product_suppliers_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -886,7 +871,7 @@ ALTER TABLE ONLY public.product_suppliers
 
 
 --
--- TOC entry 5101 (class 2606 OID 671822)
+-- TOC entry 5099 (class 2606 OID 680394)
 -- Name: product_variants product_variants_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -895,7 +880,7 @@ ALTER TABLE ONLY public.product_variants
 
 
 --
--- TOC entry 5103 (class 2606 OID 671824)
+-- TOC entry 5101 (class 2606 OID 680396)
 -- Name: product_variants product_variants_variant_sku_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -904,7 +889,7 @@ ALTER TABLE ONLY public.product_variants
 
 
 --
--- TOC entry 5094 (class 2606 OID 671780)
+-- TOC entry 5106 (class 2606 OID 680398)
 -- Name: products products_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -913,7 +898,7 @@ ALTER TABLE ONLY public.products
 
 
 --
--- TOC entry 5096 (class 2606 OID 671782)
+-- TOC entry 5108 (class 2606 OID 680400)
 -- Name: products products_sku_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -922,7 +907,7 @@ ALTER TABLE ONLY public.products
 
 
 --
--- TOC entry 5125 (class 2606 OID 671959)
+-- TOC entry 5111 (class 2606 OID 680402)
 -- Name: reviews reviews_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -931,7 +916,7 @@ ALTER TABLE ONLY public.reviews
 
 
 --
--- TOC entry 5127 (class 2606 OID 671961)
+-- TOC entry 5113 (class 2606 OID 680404)
 -- Name: reviews reviews_product_id_user_id_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -940,7 +925,7 @@ ALTER TABLE ONLY public.reviews
 
 
 --
--- TOC entry 5116 (class 2606 OID 671906)
+-- TOC entry 5123 (class 2606 OID 680406)
 -- Name: shipments shipments_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -949,7 +934,7 @@ ALTER TABLE ONLY public.shipments
 
 
 --
--- TOC entry 5089 (class 2606 OID 671760)
+-- TOC entry 5125 (class 2606 OID 680408)
 -- Name: suppliers suppliers_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -958,7 +943,7 @@ ALTER TABLE ONLY public.suppliers
 
 
 --
--- TOC entry 5080 (class 2606 OID 671701)
+-- TOC entry 5127 (class 2606 OID 680410)
 -- Name: user_profiles user_profiles_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -967,7 +952,7 @@ ALTER TABLE ONLY public.user_profiles
 
 
 --
--- TOC entry 5076 (class 2606 OID 671690)
+-- TOC entry 5129 (class 2606 OID 680412)
 -- Name: users users_email_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -976,7 +961,7 @@ ALTER TABLE ONLY public.users
 
 
 --
--- TOC entry 5078 (class 2606 OID 671688)
+-- TOC entry 5131 (class 2606 OID 680414)
 -- Name: users users_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -985,7 +970,7 @@ ALTER TABLE ONLY public.users
 
 
 --
--- TOC entry 5132 (class 2606 OID 671998)
+-- TOC entry 5134 (class 2606 OID 680416)
 -- Name: wishlist_items wishlist_items_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -994,7 +979,7 @@ ALTER TABLE ONLY public.wishlist_items
 
 
 --
--- TOC entry 5129 (class 2606 OID 671984)
+-- TOC entry 5136 (class 2606 OID 680418)
 -- Name: wishlists wishlists_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1003,7 +988,7 @@ ALTER TABLE ONLY public.wishlists
 
 
 --
--- TOC entry 5083 (class 1259 OID 672029)
+-- TOC entry 5077 (class 1259 OID 680419)
 -- Name: idx_addresses_user_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
@@ -1011,7 +996,7 @@ CREATE INDEX idx_addresses_user_id ON public.addresses USING btree (user_id);
 
 
 --
--- TOC entry 5135 (class 1259 OID 672041)
+-- TOC entry 5080 (class 1259 OID 680420)
 -- Name: idx_audit_entity; Type: INDEX; Schema: public; Owner: postgres
 --
 
@@ -1019,7 +1004,7 @@ CREATE INDEX idx_audit_entity ON public.audit_log USING btree (entity_type, enti
 
 
 --
--- TOC entry 5136 (class 1259 OID 672054)
+-- TOC entry 5114 (class 1259 OID 680421)
 -- Name: idx_mv_product_sales_pk; Type: INDEX; Schema: public; Owner: postgres
 --
 
@@ -1027,7 +1012,7 @@ CREATE UNIQUE INDEX idx_mv_product_sales_pk ON public.mv_product_sales_summary U
 
 
 --
--- TOC entry 5109 (class 1259 OID 672033)
+-- TOC entry 5089 (class 1259 OID 680422)
 -- Name: idx_order_items_variant_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
@@ -1035,15 +1020,15 @@ CREATE INDEX idx_order_items_variant_id ON public.order_items USING btree (varia
 
 
 --
--- TOC entry 5104 (class 1259 OID 672038)
+-- TOC entry 5092 (class 1259 OID 680423)
 -- Name: idx_orders_open; Type: INDEX; Schema: public; Owner: postgres
 --
 
-CREATE INDEX idx_orders_open ON public.orders USING btree (status, created_at) WHERE ((status)::text = ANY ((ARRAY['pending'::character varying, 'paid'::character varying, 'shipped'::character varying])::text[]));
+CREATE INDEX idx_orders_open ON public.orders USING btree (status, created_at) WHERE ((status)::text = ANY (ARRAY[('pending'::character varying)::text, ('paid'::character varying)::text, ('shipped'::character varying)::text]));
 
 
 --
--- TOC entry 5105 (class 1259 OID 672032)
+-- TOC entry 5093 (class 1259 OID 680424)
 -- Name: idx_orders_user_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
@@ -1051,7 +1036,7 @@ CREATE INDEX idx_orders_user_id ON public.orders USING btree (user_id);
 
 
 --
--- TOC entry 5106 (class 1259 OID 672037)
+-- TOC entry 5094 (class 1259 OID 680425)
 -- Name: idx_orders_user_status_date; Type: INDEX; Schema: public; Owner: postgres
 --
 
@@ -1059,7 +1044,7 @@ CREATE INDEX idx_orders_user_status_date ON public.orders USING btree (user_id, 
 
 
 --
--- TOC entry 5112 (class 1259 OID 672034)
+-- TOC entry 5117 (class 1259 OID 680426)
 -- Name: idx_payments_order_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
@@ -1067,7 +1052,7 @@ CREATE INDEX idx_payments_order_id ON public.payments USING btree (order_id);
 
 
 --
--- TOC entry 5090 (class 1259 OID 672039)
+-- TOC entry 5102 (class 1259 OID 680427)
 -- Name: idx_products_attributes_gin; Type: INDEX; Schema: public; Owner: postgres
 --
 
@@ -1075,7 +1060,7 @@ CREATE INDEX idx_products_attributes_gin ON public.products USING gin (attribute
 
 
 --
--- TOC entry 5091 (class 1259 OID 672030)
+-- TOC entry 5103 (class 1259 OID 680428)
 -- Name: idx_products_category_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
@@ -1083,7 +1068,7 @@ CREATE INDEX idx_products_category_id ON public.products USING btree (category_i
 
 
 --
--- TOC entry 5092 (class 1259 OID 672040)
+-- TOC entry 5104 (class 1259 OID 680429)
 -- Name: idx_products_name_trgm; Type: INDEX; Schema: public; Owner: postgres
 --
 
@@ -1091,7 +1076,7 @@ CREATE INDEX idx_products_name_trgm ON public.products USING gin (name public.gi
 
 
 --
--- TOC entry 5123 (class 1259 OID 672035)
+-- TOC entry 5109 (class 1259 OID 680430)
 -- Name: idx_reviews_product_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
@@ -1099,7 +1084,7 @@ CREATE INDEX idx_reviews_product_id ON public.reviews USING btree (product_id);
 
 
 --
--- TOC entry 5099 (class 1259 OID 672031)
+-- TOC entry 5097 (class 1259 OID 680431)
 -- Name: idx_variants_product_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
@@ -1107,7 +1092,7 @@ CREATE INDEX idx_variants_product_id ON public.product_variants USING btree (pro
 
 
 --
--- TOC entry 5130 (class 1259 OID 672036)
+-- TOC entry 5132 (class 1259 OID 680432)
 -- Name: idx_wishlist_items_product; Type: INDEX; Schema: public; Owner: postgres
 --
 
@@ -1115,7 +1100,7 @@ CREATE INDEX idx_wishlist_items_product ON public.wishlist_items USING btree (pr
 
 
 --
--- TOC entry 5138 (class 2606 OID 671727)
+-- TOC entry 5137 (class 2606 OID 680433)
 -- Name: addresses addresses_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1124,7 +1109,7 @@ ALTER TABLE ONLY public.addresses
 
 
 --
--- TOC entry 5157 (class 2606 OID 672024)
+-- TOC entry 5138 (class 2606 OID 680438)
 -- Name: audit_log audit_log_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1133,7 +1118,7 @@ ALTER TABLE ONLY public.audit_log
 
 
 --
--- TOC entry 5139 (class 2606 OID 671746)
+-- TOC entry 5139 (class 2606 OID 680443)
 -- Name: categories categories_parent_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1142,7 +1127,7 @@ ALTER TABLE ONLY public.categories
 
 
 --
--- TOC entry 5150 (class 2606 OID 671939)
+-- TOC entry 5148 (class 2606 OID 680448)
 -- Name: order_coupons order_coupons_coupon_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1151,7 +1136,7 @@ ALTER TABLE ONLY public.order_coupons
 
 
 --
--- TOC entry 5151 (class 2606 OID 671934)
+-- TOC entry 5149 (class 2606 OID 680453)
 -- Name: order_coupons order_coupons_order_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1160,7 +1145,7 @@ ALTER TABLE ONLY public.order_coupons
 
 
 --
--- TOC entry 5146 (class 2606 OID 671869)
+-- TOC entry 5140 (class 2606 OID 680458)
 -- Name: order_items order_items_order_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1169,7 +1154,7 @@ ALTER TABLE ONLY public.order_items
 
 
 --
--- TOC entry 5147 (class 2606 OID 671874)
+-- TOC entry 5141 (class 2606 OID 680463)
 -- Name: order_items order_items_variant_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1178,7 +1163,7 @@ ALTER TABLE ONLY public.order_items
 
 
 --
--- TOC entry 5144 (class 2606 OID 671853)
+-- TOC entry 5142 (class 2606 OID 680468)
 -- Name: orders orders_address_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1187,7 +1172,7 @@ ALTER TABLE ONLY public.orders
 
 
 --
--- TOC entry 5145 (class 2606 OID 671848)
+-- TOC entry 5143 (class 2606 OID 680473)
 -- Name: orders orders_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1196,7 +1181,7 @@ ALTER TABLE ONLY public.orders
 
 
 --
--- TOC entry 5148 (class 2606 OID 671894)
+-- TOC entry 5150 (class 2606 OID 680478)
 -- Name: payments payments_order_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1205,7 +1190,7 @@ ALTER TABLE ONLY public.payments
 
 
 --
--- TOC entry 5141 (class 2606 OID 671798)
+-- TOC entry 5151 (class 2606 OID 680483)
 -- Name: product_suppliers product_suppliers_product_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1214,7 +1199,7 @@ ALTER TABLE ONLY public.product_suppliers
 
 
 --
--- TOC entry 5142 (class 2606 OID 671803)
+-- TOC entry 5152 (class 2606 OID 680488)
 -- Name: product_suppliers product_suppliers_supplier_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1223,7 +1208,7 @@ ALTER TABLE ONLY public.product_suppliers
 
 
 --
--- TOC entry 5143 (class 2606 OID 671825)
+-- TOC entry 5144 (class 2606 OID 680493)
 -- Name: product_variants product_variants_product_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1232,7 +1217,7 @@ ALTER TABLE ONLY public.product_variants
 
 
 --
--- TOC entry 5140 (class 2606 OID 671783)
+-- TOC entry 5145 (class 2606 OID 680498)
 -- Name: products products_category_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1241,7 +1226,7 @@ ALTER TABLE ONLY public.products
 
 
 --
--- TOC entry 5152 (class 2606 OID 671962)
+-- TOC entry 5146 (class 2606 OID 680503)
 -- Name: reviews reviews_product_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1250,7 +1235,7 @@ ALTER TABLE ONLY public.reviews
 
 
 --
--- TOC entry 5153 (class 2606 OID 671967)
+-- TOC entry 5147 (class 2606 OID 680508)
 -- Name: reviews reviews_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1259,7 +1244,7 @@ ALTER TABLE ONLY public.reviews
 
 
 --
--- TOC entry 5149 (class 2606 OID 671907)
+-- TOC entry 5153 (class 2606 OID 680513)
 -- Name: shipments shipments_order_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1268,7 +1253,7 @@ ALTER TABLE ONLY public.shipments
 
 
 --
--- TOC entry 5137 (class 2606 OID 671702)
+-- TOC entry 5154 (class 2606 OID 680518)
 -- Name: user_profiles user_profiles_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1277,7 +1262,7 @@ ALTER TABLE ONLY public.user_profiles
 
 
 --
--- TOC entry 5155 (class 2606 OID 672004)
+-- TOC entry 5155 (class 2606 OID 680523)
 -- Name: wishlist_items wishlist_items_product_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1286,7 +1271,7 @@ ALTER TABLE ONLY public.wishlist_items
 
 
 --
--- TOC entry 5156 (class 2606 OID 671999)
+-- TOC entry 5156 (class 2606 OID 680528)
 -- Name: wishlist_items wishlist_items_wishlist_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1295,7 +1280,7 @@ ALTER TABLE ONLY public.wishlist_items
 
 
 --
--- TOC entry 5154 (class 2606 OID 671985)
+-- TOC entry 5157 (class 2606 OID 680533)
 -- Name: wishlists wishlists_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1303,20 +1288,10 @@ ALTER TABLE ONLY public.wishlists
     ADD CONSTRAINT wishlists_user_id_fkey FOREIGN KEY (user_id) REFERENCES public.users(user_id) ON DELETE CASCADE;
 
 
---
--- TOC entry 5336 (class 0 OID 672042)
--- Dependencies: 251 5338
--- Name: mv_product_sales_summary; Type: MATERIALIZED VIEW DATA; Schema: public; Owner: postgres
---
-
-REFRESH MATERIALIZED VIEW public.mv_product_sales_summary;
-
-
--- Completed on 2026-09-06 16:15:22
+-- Completed on 2026-11-29 20:15:07
 
 --
 -- PostgreSQL database dump complete
 --
 
-\unrestrict MoaeWNIwV3fiCYsfmN2tyepnZIPpsZ44nV3ahGfjGyG0dTe9DRyzkM34lq83XwT
-
+\unrestrict dMUpXmONUym3s3dAByseLxgDoKeQmVP2QikFKmqfaixkJumDbiO5veGJvn4eABv
