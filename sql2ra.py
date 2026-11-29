@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """
 sql2ra.py — Conversor de SQL para Álgebra Relacional.
 
@@ -91,7 +92,6 @@ def tokenize(sql: str) -> List[Token]:
             tokens.append(Token(kind, text, pos))
         pos = m.end()
     tokens.append(Token("eof", None, pos))
-    print(tokens)
     return tokens
 
 
